@@ -3,13 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Book, Course, ConsultationPlan, Testimonial, BlogPost } from './types';
+import { Book, Course, ConsultationPlan, Testimonial, BlogPost, PortfolioProject, NavigationMenu, SeoMetadata } from './types';
 
 export const navigationTranslations = {
   en: {
     home: 'Home',
     experience: 'Experience',
-    academy: 'UTBL Academy',
+    academy: 'Academy',
     roadmap: 'Roadmap',
     store: 'Bookstore',
     pricing: 'Consulting Plans',
@@ -20,7 +20,7 @@ export const navigationTranslations = {
   fa: {
     home: 'خانه',
     experience: 'تجربیات',
-    academy: 'آکادمی UTBL',
+    academy: 'آکادمی',
     roadmap: 'نقشه راه',
     store: 'کتاب‌فروشی',
     pricing: 'طرح‌های مشاوره',
@@ -77,7 +77,7 @@ export const experienceTranslations = {
       },
       {
         date: '2020 – Present',
-        title: 'Founder — UTBL Academy',
+        title: 'Founder — Shahram Taraghi Academy',
         desc: 'Building a practical Web3-based educational platform in the UK that blends coaching, community, and on-chain credentials.'
       }
     ],
@@ -108,7 +108,7 @@ export const experienceTranslations = {
       },
       {
         date: '۱۳۹۹ – اکنون',
-        title: 'بنیان‌گذار — آکادمی UTBL (پلتفرم آموزشی بر پایه وب۳، انگلستان)',
+        title: 'بنیان‌گذار — آکادمی شهرام ترقی (پلتفرم آموزشی بر پایه وب۳، انگلستان)',
         desc: 'طراحی و توسعه یک بستر آموزشی نوین که کوچینگ، جامعه فعال یادگیری و مدارک دیجیتال بلاکچینی را به هم پیوند می‌دهد.'
       }
     ],
@@ -122,9 +122,9 @@ export const experienceTranslations = {
 
 export const academyTranslations = {
   en: {
-    subtitle: 'UNITBL Academy',
+    subtitle: 'Shahram Taraghi Academy',
     title: 'Master Blockchain, DeFi & Web3 Online',
-    description: 'Study blockchain, DeFi, trading and Web3 online — and receive official UNITBL Academy certificates.',
+    description: 'Study blockchain, DeFi, trading and Web3 online — and receive official Shahram Taraghi Academy certificates.',
     offerEnds: 'Enrollment offer ends in',
     days: 'Days',
     hours: 'Hours',
@@ -132,19 +132,19 @@ export const academyTranslations = {
     seconds: 'Seconds',
     bullets: [
       'Online courses in blockchain, DeFi, trading and digital business you can join from anywhere.',
-      'Official certificates from UNITBL Academy after completing eligible programs.',
+      'Official certificates from Shahram Taraghi Academy after completing eligible programs.',
       'Different learning paths for beginners, advanced traders, creators and entrepreneurs.',
       'Flexible & self-paced lessons, so you can study alongside your job or projects.',
       'Live sessions & community Q&A, updates and support for active students.'
     ],
-    visitBtn: 'Visit UNITBL Academy',
+    visitBtn: 'Visit Shahram Taraghi Academy',
     browseBtn: 'Browse Courses',
     quizTitle: 'Verify Your Web3 Knowledge',
-    quizDesc: 'Take our quick Web3 quiz to unlock a 15% discount on premium UTBL consulting and standard courses!',
+    quizDesc: 'Take our quick Web3 quiz to unlock a 15% discount on premium Shahram Taraghi consulting and standard courses!',
     quizStart: 'Start Web3 Quiz',
     certPreviewTitle: 'Official Certificate Preview',
     certInputPlaceholder: 'Enter your full name for the certificate',
-    certEarnedTitle: 'UNITBL Academy Graduate',
+    certEarnedTitle: 'Shahram Taraghi Academy Graduate',
     certEarnedDesc: 'This certifies that the recipient has successfully demonstrated essential knowledge in Web3, Blockchain Foundations, and Digital Finance.',
     certVerifiedOnChain: 'Verified On-Chain',
     certDownload: 'Download Certificate',
@@ -157,9 +157,9 @@ export const academyTranslations = {
     quizRetry: 'Try Again'
   },
   fa: {
-    subtitle: 'آکادمی UNITBL',
+    subtitle: 'آکادمی شاهرام ترقی',
     title: 'آموزش تخصصی بلاکچین، دیفای و وب۳',
-    description: 'بلاکچین، دیفای، معامله‌گری و وب۳ را به صورت آنلاین مطالعه کنید و مدرک رسمی آکادمی UNITBL را دریافت نمایید.',
+    description: 'بلاکچین، دیفای، معامله‌گری و وب۳ را به صورت آنلاین مطالعه کنید و مدرک رسمی آکادمی شهرام ترقی را دریافت نمایید.',
     offerEnds: 'مهلت پیشنهاد ثبت‌نام ویژه تا',
     days: 'روز',
     hours: 'ساعت',
@@ -167,19 +167,19 @@ export const academyTranslations = {
     seconds: 'ثانیه',
     bullets: [
       'دوره‌های آنلاین در حوزه بلاکچین، دیفای، تریدینگ و کسب‌وکار دیجیتال با دسترسی از سراسر جهان.',
-      'اعطای مدارک رسمی و معتبر از سوی آکادمی UNITBL پس از پایان موفقیت‌آمیز دوره‌ها.',
+      '$$اعتای مدارک رسمی و معتبر از سوی آکادمی شهرام ترقی پس از پایان موفقیت‌آمیز دوره‌ها.',
       'مسیرهای آموزشی متنوع برای سطوح مبتدی، معامله‌گران پیشرفته، تولیدکنندگان محتوا و کارآفرینان.',
       'آموزش‌های منعطف و خودآموز (سلف‌پیس) جهت یادگیری هم‌زمان با شغل یا پروژه‌های شخصی شما.',
       'برگزاری جلسات زنده، پرسش و پاسخ گروهی، آپدیت‌های بازار و پشتیبانی فعال از دانشجویان.'
     ],
-    visitBtn: 'بازدید از آکادمی UNITBL',
+    visitBtn: 'بازدید از آکادمی شهرام ترقی',
     browseBtn: 'مشاهده دوره‌ها',
     quizTitle: 'سنجش اطلاعات وب۳ شما',
     quizDesc: 'در آزمون سریع وب۳ ما شرکت کنید تا تخفیف ۱۵ درصدی خدمات مشاوره اختصاصی شهرام ترقی و دوره‌ها را فعال کنید!',
     quizStart: 'شروع آزمون وب۳',
     certPreviewTitle: 'پیش‌نمایش مدرک رسمی آکادمی',
     certInputPlaceholder: 'نام کامل خود را برای درج در مدرک وارد کنید',
-    certEarnedTitle: 'فارغ‌التحصیل آکادمی UNITBL',
+    certEarnedTitle: 'فارغ‌التحصیل آکادمی شهرام ترقی',
     certEarnedDesc: 'بدین وسیله گواهی می‌شود که دارنده این مدرک، دانش و مفاهیم پایه‌ای در زمینه وب۳، مبانی بلاکچین و سیستم‌های مالی دیجیتال را با موفقیت فرا گرفته است.',
     certVerifiedOnChain: 'تایید شده روی شبکه بلاکچین (On-Chain)',
     certDownload: 'دانلود مدرک دیجیتال',
@@ -323,19 +323,19 @@ export const pricingAndBookingTranslations = {
 export const chatbotTranslations = {
   en: {
     bubbleText: 'Chat with Shahram\'s AI Coach',
-    welcome: 'Hello! I am Shahram Taraghi\'s AI Coaching Advisor. I can share frameworks for leadership, accounting strategies, business growth, or help you with UTBL Academy. What is your current business bottleneck?',
+    welcome: 'Hello! I am Shahram Taraghi\'s AI Coaching Advisor. I can share frameworks for leadership, accounting strategies, business growth, or help you with Shahram Taraghi Academy. What is your current business bottleneck?',
     placeholder: 'Ask Shahram\'s AI Coach...',
     suggested1: 'How do I scale my management team?',
-    suggested2: 'Tell me more about UTBL Academy.',
+    suggested2: 'Tell me more about Shahram Taraghi Academy.',
     suggested3: 'What is the "Mehr" accounting system?',
     suggested4: 'Which pricing plan is best for me?'
   },
   fa: {
     bubbleText: 'گفتگو با کوچ هوش مصنوعی شهرام ترقی',
-    welcome: 'سلام! من مشاور و دستیار هوشمند شهرام ترقی هستم. من می‌توانم چهارچوب‌های رهبری سازمانی، استراتژی‌های حسابداری، رشد کسب‌وکار یا جزئیات آکادمی UTBL را با شما به اشتراک بگذارم. چالش اصلی کسب‌وکار شما در حال حاضر چیست؟',
+    welcome: 'سلام! من مشاور و دستیار هوشمند شهرام ترقی هستم. من می‌توانم چهارچوب‌های رهبری سازمانی، استراتژی‌های حسابداری، رشد کسب‌وکار یا جزئیات آکادمی شهرام ترقی را با شما به اشتراک بگذارم. چالش اصلی کسب‌وکار شما در حال حاضر چیست؟',
     placeholder: 'از کوچ هوش مصنوعی بپرسید...',
     suggested1: 'چگونه تیم مدیریتی خود را مقیاس‌پذیر کنم؟',
-    suggested2: 'درباره آکادمی UTBL بیشتر بگویید.',
+    suggested2: 'درباره آکادمی شهرام ترقی بیشتر بگویید.',
     suggested3: 'سیستم حسابداری "مهر" بر چه اساسی کار می‌کند؟',
     suggested4: 'کدام طرح مشاوره برای نیاز من مناسب‌تر است؟'
   }
@@ -345,7 +345,7 @@ export const chatbotTranslations = {
 export const coachBotDatabase = {
   en: {
     leadership: "In executive leadership, I emphasize: 1) One clear owner per decision to eliminate bystander apathy. 2) Measurable weekly KPI tracking. 3) Feedback loops built on psychological safety rather than blame.",
-    academy: "UNITBL Academy is our Web3 education initiative. It offers online courses in blockchain fundamentals, Decentralized Finance (DeFi), trading algorithms, and digital entrepreneurship, culminating in official certificates verified on-chain.",
+    academy: "Shahram Taraghi Academy is our Web3 education initiative. It offers online courses in blockchain fundamentals, Decentralized Finance (DeFi), trading algorithms, and digital entrepreneurship, culminating in official certificates verified on-chain.",
     mehr: "Mehr Accounting Company, which I founded in 2000, is built on financial clarity. We help founders turn complex tax codes and cash flow statements into simple strategic dashboards, enabling confident decision-making.",
     pricing: "If you need immediate clarity on a single issue, choose the Basic Plan ($49). For structured weekly momentum and strategic roadmapping, the Standard Plan ($129) is excellent. If you are an executive or scaling business looking for high-intensity direct guidance, go for the Premium Plan ($299).",
     default: "Focus on defining your outcome first, then design the shortest path to get there. As a coach, I'd suggest booking a 1:1 session so we can dissect this bottleneck directly and build your 90-day playbook!"
@@ -812,6 +812,72 @@ export const consultationPlansList: ConsultationPlan[] = [
     ],
     color: 'border-slate-700 hover:border-yellow-500/50'
   }
+];
+
+export const defaultPortfolioProjects: PortfolioProject[] = [
+  {
+    id: 'proj_1',
+    titleEn: 'Executive Coaching Program for Scale-Ups',
+    titleFa: 'برنامه کوچینگ مدیران ارشد برای استارتاپ‌های در حال رشد',
+    descriptionEn: 'A structured 90-day coaching engagement helping founders define measurable outcomes, build operating rhythms, and lead teams with confidence.',
+    descriptionFa: 'یک همکاری کوچینگ ساختاریافته ۹۰ روزه که به بنیان‌گذاران کمک می‌کند خروجی‌های قابل اندازه‌گیری تعریف کنند، روندهای کاری منظم بسازند و با اطمینان تیم خود را رهبری کنند.',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
+    categoryEn: 'Leadership Coaching',
+    categoryFa: 'کوهینگ رهبری',
+    url: '/pricing',
+    featured: true,
+    createdAt: Date.now(),
+  },
+  {
+    id: 'proj_2',
+    titleEn: 'Web3 Education Platform Architecture',
+    titleFa: 'معمار پلتفرم آموزشی وب۳',
+    descriptionEn: 'Designed the operational and credentialing architecture for a Web3-based education platform combining coaching, community, and on-chain verification.',
+    descriptionFa: 'معمار عملیاتی و ارائه مدرک برای یک پلتفرم آموزشی مبتنی بر وب۳ را طراحی کردم که کوچینگ، جامعه و تاییدسازی روی شبکه را به هم می‌پیوندد.',
+    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=800&auto=format&fit=crop',
+    categoryEn: 'Platform Strategy',
+    categoryFa: 'استراتژی پلتفرم',
+    url: 'https://shahramtaraghi.com',
+    featured: true,
+    createdAt: Date.now() - 1,
+  },
+  {
+    id: 'proj_3',
+    titleEn: 'Accounting Firm Digital Transformation',
+    titleFa: 'تبدیل دیجیتال شرکت حسابداری',
+    descriptionEn: 'Modernized a client-first accounting firm with digital systems, cash-flow dashboards, and high-trust advisory workflows.',
+    descriptionFa: 'سیستم‌های حسابداری مشتری‌محور را با داشبوردهای جریان سرمایه و فرآیندهای مشاوره‌ای با اعتماد بالا مدرن‌سازی کردم.',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop',
+    categoryEn: 'Digital Transformation',
+    categoryFa: 'تبدیل دیجیتال',
+    url: '/about',
+    featured: false,
+    createdAt: Date.now() - 2,
+  },
+];
+
+export const defaultSeoMetadata: SeoMetadata[] = [
+  {
+    id: 'home',
+    titleEn: 'Shahram Taraghi | Executive Coach, Speaker & Entrepreneur',
+    titleFa: 'شهرام ترقی | کوچینگ مدیران ارشد، سخنران و کارآفرین',
+    descriptionEn: 'Official website of Shahram Taraghi — leadership coaching, executive consulting, Web3 education, and personal development. Book a private 1:1 session.',
+    descriptionFa: 'وبسایت رسمی شهرام ترقی — کوچینگ رهبری، مشاوره استراتژیک، آموزش وب۳ و توسعه فردی. یک جلسه خصوصی ۱:۱ رزرو کنید.',
+    ogImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop',
+    updatedAt: Date.now(),
+  },
+];
+
+export const defaultNavigationMenus: NavigationMenu[] = [
+  { id: 'nav_about', labelEn: 'About', labelFa: 'درباره من', path: 'about', sortOrder: 1, visible: true, createdAt: Date.now() },
+  { id: 'nav_experience', labelEn: 'Experience', labelFa: 'تجربیات', path: 'experience', sortOrder: 2, visible: true, createdAt: Date.now() - 1 },
+  { id: 'nav_academy', labelEn: 'Academy', labelFa: 'آکادمی', path: 'academy', sortOrder: 3, visible: true, createdAt: Date.now() - 2 },
+  { id: 'nav_store', labelEn: 'Bookstore', labelFa: 'کتاب‌فروشی', path: 'store', sortOrder: 4, visible: true, createdAt: Date.now() - 3 },
+  { id: 'nav_blog', labelEn: 'Blog', labelFa: 'وبلاگ', path: 'blog', sortOrder: 5, visible: true, createdAt: Date.now() - 4 },
+  { id: 'nav_portfolio', labelEn: 'Portfolio', labelFa: 'پرتفوی', path: 'portfolio', sortOrder: 6, visible: true, createdAt: Date.now() - 5 },
+  { id: 'nav_youtube', labelEn: 'Videos', labelFa: 'ویدیوها', path: 'youtube-playlists', sortOrder: 7, visible: true, createdAt: Date.now() - 6 },
+  { id: 'nav_pricing', labelEn: 'Booking', labelFa: 'رزرو', path: 'pricing', sortOrder: 8, visible: true, createdAt: Date.now() - 7 },
+  { id: 'nav_contact', labelEn: 'Contact', labelFa: 'تماس', path: 'contact', sortOrder: 9, visible: true, createdAt: Date.now() - 8 },
 ];
 
 export const consultationPlansListFa: ConsultationPlan[] = [

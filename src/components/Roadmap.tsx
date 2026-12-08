@@ -24,13 +24,13 @@ export default function Roadmap({ language }: RoadmapProps) {
   const roadmapChecklists = {
     en: [
       ['Refactor master slide deck and workbook visuals', 'Add 8 downloadable PDF case studies in accounting and leadership', 'Develop rapid diagnostic workbook for SME executives'],
-      ['Script and record 15 educational YouTube Shorts', 'Formulate custom script models for algorithmic Web3 trading', 'Conduct live Q&A sessions on UTBL Web3 learning paths'],
+      ['Script and record 15 educational YouTube Shorts', 'Formulate custom script models for algorithmic Web3 trading', 'Conduct live Q&A sessions on Shahram Taraghi Web3 learning paths'],
       ['Establish selective recruitment protocols', 'Build live team alignment sandbox exercises', 'Launch 8-week intensive peer coaching board'],
       ['Compile and publish comprehensive organizational diagnostic models', 'Release KPI dashboard spreadsheets', 'Publish printable executive feedback canvas models']
     ],
     fa: [
       ['ویرایش فایل‌های تدریس اصلی و کتابچه کارگاهی کارآموزان', 'افزودن ۸ مورد پژوهشی (Case Study) واقعی حسابداری و رهبری', 'طراحی جزوات تشخیص سریع عارضه سازمانی مخصوص مدیران ارشد'],
-      ['سناریونویسی و ضبط ۱۵ ویدیوی کوتاه آموزشی برای یوتیوب', 'تدوین مدل‌های استراتژیک برای ترید الگوریتمی در وب۳', 'برگزاری جلسات زنده پرسش و پاسخ پیرامون آکادمی UTBL'],
+      ['سناریونویسی و ضبط ۱۵ ویدیوی کوتاه آموزشی برای یوتیوب', 'تدوین مدل‌های استراتژیک برای ترید الگوریتمی در وب۳', 'برگزاری جلسات زنده پرسش و پاسخ پیرامون آکادمی شهرام ترقی'],
       ['پیاده‌سازی پروتکل‌های انتخابی ورود اعضا به دوره رهبران', 'طراحی بازی‌های شبیه‌ساز هم‌راستایی تیمی در فضای کسب‌وکار', 'راه‌اندازی بورد کوچینگ همتایان ۸ هفته‌ای'],
       ['جمع‌آوری و انتشار مدل‌های جامع ارزیابی چالش سازمانی', 'عرضه فایل‌های اکسل آماده ردیابی شاخص‌های کلیدی عملکرد (KPI)', 'انتشار مدل‌های بوم چاپی بازخورد تیمی مراجعین']
     ]

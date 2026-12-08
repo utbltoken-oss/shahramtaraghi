@@ -179,7 +179,7 @@ export default function Academy({ language }: AcademyProps) {
       ctx.fillStyle = '#ffd400';
       ctx.font = 'bold 36px "Vazirmatn", "Inter", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(isRtl ? 'آکادمی بین‌المللی UNITBL' : 'UNITBL ACADEMY INTERNATIONAL', canvas.width / 2, 140);
+      ctx.fillText(isRtl ? 'آکادمی بین‌المللی شاهرام ترقی' : 'Shahram Taraghi Academy International', canvas.width / 2, 140);
 
       ctx.fillStyle = '#9fb3da';
       ctx.font = '22px "Vazirmatn", "Inter", sans-serif';
@@ -236,7 +236,7 @@ export default function Academy({ language }: AcademyProps) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const link = document.createElement('a');
-    link.download = `UNITBL_Academy_Certificate_${studentName.replace(/\s+/g, '_')}.png`;
+    link.download = `SHAHRA_M_Academy_Certificate_${studentName.replace(/\s+/g, '_')}.png`;
     link.href = canvas.toDataURL();
     link.click();
   };
@@ -294,7 +294,7 @@ export default function Academy({ language }: AcademyProps) {
 
           <div className="mt-6 flex flex-wrap gap-4 justify-center">
             <a
-              href="https://unitbl.co.uk"
+              href="https://shahramtaraghi.com"
               target="_blank"
               rel="noopener"
               className="px-6 py-2.5 bg-[#ffd400] hover:bg-[#ffd400]/90 text-[#0b1020] font-bold rounded-xl text-sm transition-all transform hover:-translate-y-0.5"
@@ -302,7 +302,7 @@ export default function Academy({ language }: AcademyProps) {
               {t.visitBtn}
             </a>
             <a
-              href="https://unitbl.co.uk"
+              href="https://shahramtaraghi.com"
               target="_blank"
               rel="noopener"
               className="px-6 py-2.5 bg-transparent hover:bg-slate-800 border border-[#222a3f] text-[#eaf1ff] font-bold rounded-xl text-sm transition-all"
@@ -397,7 +397,7 @@ export default function Academy({ language }: AcademyProps) {
 
             <div className={`mt-8 pt-6 border-t border-[#222a3f]/70 flex justify-end ${isRtl ? 'flex-row-reverse' : 'flex-row'}`}>
               <a
-                href="https://unitbl.co.uk"
+                href="https://shahramtaraghi.com"
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center gap-2 text-sm text-[#ffd400] font-bold hover:text-white transition-colors"
@@ -454,7 +454,7 @@ export default function Academy({ language }: AcademyProps) {
                       <h4 className="font-extrabold text-white text-lg">{isRtl ? 'آزمون با موفقیت گذرانده شد!' : 'Assesment Passed successfully!'}</h4>
                       <p className="text-sm text-emerald-200">{t.quizSuccess}</p>
                       <div className="bg-[#0b1020] border border-[#222a3f] p-3 rounded-xl font-mono text-base font-bold text-[#ffd400] tracking-widest uppercase inline-block mt-2">
-                        UTBL-COACH-15
+                        SHAHRAM-COACH-15
                       </div>
                     </div>
 
