@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shahramtaraghi",
+  "account_id": "06e372fb7f01598fd5bd0e9bf7e16725",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "shahramtaraghi.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "sh.shahramtaraghi.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shahram-taraghi-portal",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "shahram-taraghi-portal-images"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
