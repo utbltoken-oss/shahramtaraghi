@@ -39,7 +39,7 @@ export default function Header({
   const navItems = [
     { id: 'about', label: language === 'en' ? 'About' : 'درباره من', icon: <User className="w-5 h-5" /> },
     { id: 'experience', label: t.experience, icon: <Briefcase className="w-5 h-5" /> },
-    { id: 'academy', label: 'UTBL', icon: <GraduationCap className="w-5 h-5" /> },
+    { id: 'academy', label: t.academy, icon: <GraduationCap className="w-5 h-5" /> },
     { id: 'store', label: t.store, icon: <BookOpen className="w-5 h-5" /> },
     { id: 'blog', label: language === 'en' ? 'Blog' : 'وبلاگ', icon: <FileText className="w-5 h-5" /> },
     { id: 'mbt', label: 'MBT', icon: <Briefcase className="w-5 h-5" /> },
@@ -137,7 +137,7 @@ export default function Header({
             <div className={`flex items-center gap-3.5 ${isRtl ? 'flex-row-reverse' : 'flex-row'}`}>
               {/* YouTube Channel Join */}
               <a
-                href="https://www.youtube.com/@UniTbl/playlists"
+                href="https://www.youtube.com//playlists"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#222a3f] text-[#eaf1ff] hover:text-[#ff0000] hover:border-[#ff0000]/40 bg-[#111727]/50 hover:bg-[#111727]/80 transition-all text-xs font-bold shadow-sm shadow-[#ff0000]/5 hover:shadow-[#ff0000]/15"

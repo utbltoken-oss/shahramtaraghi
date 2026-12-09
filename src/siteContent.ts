@@ -1,5 +1,5 @@
-import { blogPostsList, blogPostsListFa } from './data';
-import { ManagedBlogPost, SectionId, SiteContent, YoutubeItem } from './types';
+import { blogPostsList, blogPostsListFa, defaultNavigationMenus, defaultPortfolioProjects, defaultSeoMetadata } from './data';
+import { ManagedBlogPost, NavigationMenu, PortfolioProject, SectionId, SeoMetadata, SiteContent, YoutubeItem } from './types';
 
 export const sectionIds: SectionId[] = [
   'about',
@@ -11,6 +11,7 @@ export const sectionIds: SectionId[] = [
   'youtube-playlists',
   'roadmap',
   'pricing',
+  'portfolio',
 ];
 
 export const defaultYoutubeItems: YoutubeItem[] = [
@@ -116,4 +117,7 @@ export const defaultSiteContent: SiteContent = {
   sectionVisibility: Object.fromEntries(sectionIds.map((id) => [id, true])) as Record<SectionId, boolean>,
   blogPosts: mapBlogPosts(),
   youtubeItems: defaultYoutubeItems,
+  portfolioProjects: defaultPortfolioProjects,
+  navigationMenus: defaultNavigationMenus,
+  seoMetadata: defaultSeoMetadata[0],
 };

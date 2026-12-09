@@ -102,7 +102,8 @@ export type SectionId =
   | 'mbt'
   | 'youtube-playlists'
   | 'roadmap'
-  | 'pricing';
+  | 'pricing'
+  | 'portfolio';
 
 export interface ManagedBlogPost {
   id: string;
@@ -139,4 +140,44 @@ export interface SiteContent {
   sectionVisibility: Record<SectionId, boolean>;
   blogPosts: ManagedBlogPost[];
   youtubeItems: YoutubeItem[];
+  portfolioProjects: PortfolioProject[];
+  navigationMenus: NavigationMenu[];
+  seoMetadata: SeoMetadata;
+}
+
+/** Portfolio project metadata */
+export interface PortfolioProject {
+  id: string;
+  titleEn: string;
+  titleFa: string;
+  descriptionEn: string;
+  descriptionFa: string;
+  categoryEn: string;
+  categoryFa: string;
+  url: string;
+  featured: boolean;
+  image: string;
+  createdAt: number;
+}
+
+/** Navigation menu link */
+export interface NavigationMenu {
+  id: string;
+  labelEn: string;
+  labelFa: string;
+  path: string;
+  sortOrder: number;
+  visible: boolean;
+  createdAt: number;
+}
+
+/** SEO metadata for pages */
+export interface SeoMetadata {
+  id: string;
+  titleEn: string;
+  titleFa: string;
+  descriptionEn: string;
+  descriptionFa: string;
+  ogImage: string;
+  updatedAt: number;
 }

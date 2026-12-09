@@ -205,6 +205,17 @@ async function getSiteContent(env: Bindings): Promise<SiteContent> {
       videoCount: item.videoCount ?? undefined,
       videoCountFa: item.videoCountFa ?? undefined,
     })),
+    portfolioProjects: [],
+    navigationMenus: [],
+    seoMetadata: {
+      id: 'home',
+      titleEn: 'Shahram Taraghi',
+      titleFa: 'شهرام ترقی',
+      descriptionEn: 'Shahram Taraghi - Executive Coach and Speaker',
+      descriptionFa: 'شهرام ترقی - مربی ارشد و سخنران',
+      ogImage: '',
+      updatedAt: Date.now(),
+    },
   };
 }
 

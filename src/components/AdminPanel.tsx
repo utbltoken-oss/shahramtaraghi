@@ -8,34 +8,63 @@ import {
   Eye,
   EyeOff,
   ImagePlus,
+  LayoutDashboard,
   Link2,
   LoaderCircle,
   LogOut,
   Mail,
   Plus,
   Save,
+  Settings,
   Trash2,
+  Users,
   Youtube,
 } from 'lucide-react';
 import {
   AdminApiError,
   checkAdminSession,
   deleteBlogPost,
+  deleteNavigationMenu,
+  deletePortfolioProject,
+  deleteSeoMetadata,
   deleteYoutubeItem,
   fetchAdminBookings,
   fetchAdminContent,
+  fetchAdminSettings,
   loginAdmin,
   logoutAdmin,
+  saveAdminSettings,
   saveBlogPost,
+  saveNavigationMenu,
+  savePortfolioProject,
+  saveSeoMetadata,
   saveYoutubeItem,
   updateBookingStatus,
   uploadAdminImage,
   updateSectionVisibility,
 } from '../adminApi';
-import { BookingSession, ManagedBlogPost, SectionId, SiteContent, YoutubeItem } from '../types';
+import {
+  BookingSession,
+  ManagedBlogPost,
+  NavigationMenu,
+  PortfolioProject,
+  SectionId,
+  SeoMetadata,
+  SiteContent,
+  YoutubeItem,
+} from '../types';
 import { sectionIds } from '../siteContent';
 
-type AdminTab = 'sections' | 'blog' | 'youtube' | 'bookings';
+type AdminTab =
+  | 'dashboard'
+  | 'sections'
+  | 'blog'
+  | 'youtube'
+  | 'bookings'
+  | 'navigation'
+  | 'portfolio'
+  | 'settings'
+  | 'seo';
 
 const sectionLabels: Record<SectionId, string> = {
   about: 'درباره من',
@@ -47,6 +76,7 @@ const sectionLabels: Record<SectionId, string> = {
   'youtube-playlists': 'ویدیوهای یوتیوب',
   roadmap: 'نقشه راه',
   pricing: 'رزرو و قیمت‌ها',
+  portfolio: 'پرتفوی',
 };
 
 const emptyPost = (): Omit<ManagedBlogPost, 'id'> => ({
@@ -73,6 +103,34 @@ const emptyYoutubeItem = (): Omit<YoutubeItem, 'id'> => ({
   descriptionEn: '',
   descriptionFa: '',
   url: '',
+});
+
+const emptyPortfolioProject = (): Omit<PortfolioProject, 'id' | 'createdAt'> => ({
+  titleEn: '',
+  titleFa: '',
+  descriptionEn: '',
+  descriptionFa: '',
+  image: '',
+  categoryEn: '',
+  categoryFa: '',
+  url: '',
+  featured: false,
+});
+
+const emptyNavigationMenu = (): Omit<NavigationMenu, 'id' | 'createdAt'> => ({
+  labelEn: '',
+  labelFa: '',
+  path: '',
+  sortOrder: 0,
+  visible: true,
+});
+
+const emptySeoMetadata = (): Omit<SeoMetadata, 'id' | 'updatedAt'> => ({
+  titleEn: '',
+  titleFa: '',
+  descriptionEn: '',
+  descriptionFa: '',
+  ogImage: '',
 });
 
 const textFields: { key: keyof Omit<ManagedBlogPost, 'id' | 'image'>; label: string; multiline?: boolean }[] = [
@@ -103,6 +161,13 @@ export default function AdminPanel() {
   const [postForm, setPostForm] = useState(emptyPost);
   const [editingPostId, setEditingPostId] = useState<string | null>(null);
   const [youtubeForm, setYoutubeForm] = useState(emptyYoutubeItem);
+  const [portfolioForm, setPortfolioForm] = useState(emptyPortfolioProject);
+  const [editingPortfolioId, setEditingPortfolioId] = useState<string | null>(null);
+  const [navigationForm, setNavigationForm] = useState(emptyNavigationMenu);
+  const [editingNavigationId, setEditingNavigationId] = useState<string | null>(null);
+  const [seoForm, setSeoForm] = useState(emptySeoMetadata);
+  const [editingSeoId, setEditingSeoId] = useState<string | null>(null);
+  const [settings, setSettings] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -128,6 +193,15 @@ export default function AdminPanel() {
           return;
         }
         setError(cause instanceof Error ? cause.message : 'دریافت اطلاعات پنل انجام نشد.');
+      });
+    fetchAdminSettings()
+      .then(setSettings)
+      .catch((cause: unknown) => {
+        if (cause instanceof AdminApiError && cause.status === 401) {
+          setAuthenticated(false);
+          return;
+        }
+        setError(cause instanceof Error ? cause.message : 'دریافت تنظیمات سایت انجام نشد.');
       });
   }, [authenticated]);
 
@@ -224,6 +298,115 @@ export default function AdminPanel() {
       }));
       setYoutubeForm(emptyYoutubeItem());
     }, 'ویدیو یا پلی‌لیست به سایت اضافه شد.');
+  };
+
+  const handlePortfolioSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!authenticated || !content) return;
+    void runAction(async () => {
+      const project = await savePortfolioProject(portfolioForm, editingPortfolioId ?? undefined);
+      setContent((current) => current && ({
+        ...current,
+        portfolioProjects: editingPortfolioId
+          ? current.portfolioProjects.map((item) => item.id === project.id ? project : item)
+          : [project, ...current.portfolioProjects],
+      }));
+      setPortfolioForm(emptyPortfolioProject());
+      setEditingPortfolioId(null);
+    }, editingPortfolioId ? 'پروژه ویرایش شد.' : 'پروژه اضافه شد.');
+  };
+
+  const handleNavigationSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!authenticated || !content) return;
+    void runAction(async () => {
+      const menu = await saveNavigationMenu(navigationForm, editingNavigationId ?? undefined);
+      setContent((current) => current && ({
+        ...current,
+        navigationMenus: editingNavigationId
+          ? current.navigationMenus.map((item) => item.id === menu.id ? menu : item)
+          : [menu, ...current.navigationMenus],
+      }));
+      setNavigationForm(emptyNavigationMenu());
+      setEditingNavigationId(null);
+    }, editingNavigationId ? 'منو ویرایش شد.' : 'منو اضافه شد.');
+  };
+
+  const handleSeoSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!authenticated || !content) return;
+    void runAction(async () => {
+      const seo = await saveSeoMetadata(seoForm, editingSeoId ?? undefined);
+      setContent((current) => current && ({
+        ...current,
+        seoMetadata: editingSeoId
+          ? current.seoMetadata.map((item) => item.id === seo.id ? seo : item)
+          : [seo, ...current.seoMetadata],
+      }));
+      setSeoForm(emptySeoMetadata());
+      setEditingSeoId(null);
+    }, editingSeoId ? 'سئو ویرایش شد.' : 'سئو اضافه شد.');
+  };
+
+  const handleSettingsSubmit = async () => {
+    void runAction(async () => {
+      const updated = await saveAdminSettings(settings);
+      setSettings(updated);
+    }, 'تنظیمات سایت ذخیره شد.');
+  };
+
+  const removePortfolioProject = (id: string) => {
+    if (!authenticated || !content || !window.confirm('این پروژه برای همیشه حذف شود؟')) return;
+    void runAction(async () => {
+      await deletePortfolioProject(id);
+      setContent((current) => current && ({
+        ...current,
+        portfolioProjects: current.portfolioProjects.filter((project) => project.id !== id),
+      }));
+    }, 'پروژه حذف شد.');
+  };
+
+  const removeNavigationMenu = (id: string) => {
+    if (!authenticated || !content || !window.confirm('این مورد منو حذف شود؟')) return;
+    void runAction(async () => {
+      await deleteNavigationMenu(id);
+      setContent((current) => current && ({
+        ...current,
+        navigationMenus: current.navigationMenus.filter((item) => item.id !== id),
+      }));
+    }, 'منو حذف شد.');
+  };
+
+  const removeSeoMetadata = (id: string) => {
+    if (!authenticated || !content || !window.confirm('این رکورد سئو حذف شود؟')) return;
+    void runAction(async () => {
+      await deleteSeoMetadata(id);
+      setContent((current) => current && ({
+        ...current,
+        seoMetadata: current.seoMetadata.filter((item) => item.id !== id),
+      }));
+    }, 'رکورد سئو حذف شد.');
+  };
+
+  const editPortfolioProject = (project: PortfolioProject) => {
+    const { id, createdAt, ...fields } = project;
+    setPortfolioForm(fields);
+    setEditingPortfolioId(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const editNavigationMenu = (menu: NavigationMenu) => {
+    const { id, createdAt, ...fields } = menu;
+    setNavigationForm(fields);
+    setEditingNavigationId(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const editSeoMetadata = (seo: SeoMetadata) => {
+    const { id, updatedAt, ...fields } = seo;
+    setSeoForm(fields);
+    setEditingSeoId(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const changeBookingStatus = (booking: BookingSession, status: BookingSession['status']) => {
@@ -323,10 +506,15 @@ export default function AdminPanel() {
   }
 
   const tabs: { id: AdminTab; title: string; icon: typeof BookOpen }[] = [
+    { id: 'dashboard', title: 'داشبورد', icon: LayoutDashboard },
     { id: 'sections', title: 'بخش‌های سایت', icon: Eye },
     { id: 'blog', title: 'وبلاگ', icon: BookOpen },
     { id: 'youtube', title: 'یوتیوب', icon: Youtube },
     { id: 'bookings', title: `رزروها (${bookings.length})`, icon: CalendarDays },
+    { id: 'navigation', title: 'منوهای سایت', icon: Link2 },
+    { id: 'portfolio', title: 'پرتفوی', icon: Users },
+    { id: 'settings', title: 'تنظیمات سایت', icon: Settings },
+    { id: 'seo', title: 'سئو و متا', icon: Link2 },
   ];
   const homeUrl = window.location.hostname.startsWith('sh.')
     ? 'https://shahramtaraghi.com/'
@@ -526,7 +714,258 @@ export default function AdminPanel() {
           </section>
         )}
 
-        {notice && <span className="sr-only"><Check /></span>}
+        {tab === 'dashboard' && (
+          <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[{
+              title: 'مقاله‌ها',
+              value: content.blogPosts.length,
+              icon: BookOpen,
+              subtitle: 'مقاله‌های وبلاگ',
+            }, {
+              title: 'ویدیوها',
+              value: content.youtubeItems.length,
+              icon: Youtube,
+              subtitle: 'ویدیوهای یوتیوب',
+            }, {
+              title: 'پروژه‌ها',
+              value: content.portfolioProjects.length,
+              icon: Users,
+              subtitle: 'پروژه‌های پرتفوی',
+            }, {
+              title: 'رزروها',
+              value: bookings.length,
+              icon: CalendarDays,
+              subtitle: 'رزروهای مشاوره',
+            }].map((stat) => (
+              <div key={stat.title} className="rounded-2xl border border-[#263452] bg-[#11192e]/70 p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-[#9fb3da]">{stat.subtitle}</p>
+                    <p className="text-2xl font-black text-white">{stat.value}</p>
+                  </div>
+                  <stat.icon className="h-8 w-8 text-[#ffd400]" />
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {tab === 'navigation' && (
+          <section className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.75fr)]">
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-xl font-black text-white">منوهای سایت ({content.navigationMenus.length})</h2>
+                <p className="mt-1 text-sm text-[#9fb3da]">منوهای نمایش داده شده در هدر و سایت را مدیریت کنید.</p>
+              </div>
+              <div className="space-y-3">
+                {[...content.navigationMenus].sort((a, b) => a.sortOrder - b.sortOrder).map((menu) => (
+                  <article key={menu.id} className="flex items-center gap-4 rounded-2xl border border-[#263452] bg-[#11192e]/70 p-4">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold text-white">{menu.labelFa || menu.labelEn}</h3>
+                      <p className="mt-1 text-xs text-[#9fb3da]">{menu.path}</p>
+                      <p className="mt-1 text-xs text-[#9fb3da]">ترتیب: {menu.sortOrder} • {menu.visible ? 'نمایش' : 'مخفی'}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <button onClick={() => editNavigationMenu(menu)} className="rounded-lg border border-[#263452] px-3 py-1.5 text-xs text-[#ffd400]">ویرایش</button>
+                      <button disabled={busy} onClick={() => removeNavigationMenu(menu.id)} className="inline-flex items-center gap-1 rounded-lg border border-red-500/20 px-3 py-1.5 text-xs text-red-300 disabled:opacity-50"><Trash2 className="h-3 w-3" /> حذف</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <form onSubmit={handleNavigationSubmit} className="space-y-4 rounded-2xl border border-[#263452] bg-[#11192e]/70 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg font-black text-white">{editingNavigationId ? 'ویرایش منو' : 'افزودن منو'}</h2>
+                {editingNavigationId && <button type="button" onClick={() => { setEditingNavigationId(null); setNavigationForm(emptyNavigationMenu()); }} className="text-xs text-[#9fb3da]">لغو ویرایش</button>}
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block">
+                  <span className={labelClass}>عنوان فارسی</span>
+                  <input value={navigationForm.labelFa} onChange={(event) => setNavigationForm((current) => ({ ...current, labelFa: event.target.value }))} className={fieldClass} required />
+                </label>
+                <label className="block">
+                  <span className={labelClass}>عنوان انگلیسی</span>
+                  <input value={navigationForm.labelEn} onChange={(event) => setNavigationForm((current) => ({ ...current, labelEn: event.target.value }))} className={fieldClass} required />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>مسیر (مثل about، pricing، یا لینک خارجی)</span>
+                  <input value={navigationForm.path} onChange={(event) => setNavigationForm((current) => ({ ...current, path: event.target.value }))} placeholder="about" className={fieldClass} required />
+                </label>
+                <label className="block">
+                  <span className={labelClass}>ترتیب نمایش</span>
+                  <input type="number" value={navigationForm.sortOrder} onChange={(event) => setNavigationForm((current) => ({ ...current, sortOrder: Number(event.target.value) || 0 }))} className={fieldClass} required />
+                </label>
+                <label className="block flex items-center gap-2">
+                  <input type="checkbox" checked={navigationForm.visible} onChange={(event) => setNavigationForm((current) => ({ ...current, visible: event.target.checked }))} className="rounded border-[#263452] bg-[#0b1020] text-[#ffd400] focus:ring-[#ffd400]" />
+                  <span className={labelClass}>نمایش در سایت</span>
+                </label>
+              </div>
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-4 py-3 font-black text-[#0b1020] disabled:opacity-60">
+                {editingNavigationId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                {editingNavigationId ? 'ذخیره تغییرات' : 'افزودن منو'}
+              </button>
+            </form>
+          </section>
+        )}
+        {tab === 'portfolio' && (
+          <section className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.75fr)]">
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-xl font-black text-white">پروژه‌های پرتفوی ({content.portfolioProjects.length})</h2>
+                <p className="mt-1 text-sm text-[#9fb3da]">نمایشگاه کارها و پروژه‌های حرفه‌ای.</p>
+              </div>
+              <div className="space-y-3">
+                {content.portfolioProjects.map((project) => (
+                  <article key={project.id} className="flex items-center gap-4 rounded-2xl border border-[#263452] bg-[#11192e]/70 p-4">
+                    {project.image && <img src={project.image} alt="" className="h-16 w-24 rounded-xl object-cover" />}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold text-white">{project.titleFa || project.titleEn}</h3>
+                      <p className="mt-1 line-clamp-2 text-xs text-[#9fb3da]">{project.descriptionFa || project.descriptionEn}</p>
+                      <p className="mt-1 text-xs text-[#9fb3da]">{project.categoryFa || project.categoryEn}{project.featured ? ' • ویژه' : ''}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <button onClick={() => editPortfolioProject(project)} className="rounded-lg border border-[#263452] px-3 py-1.5 text-xs text-[#ffd400]">ویرایش</button>
+                      <button disabled={busy} onClick={() => removePortfolioProject(project.id)} className="inline-flex items-center gap-1 rounded-lg border border-red-500/20 px-3 py-1.5 text-xs text-red-300 disabled:opacity-50"><Trash2 className="h-3 w-3" /> حذف</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <form onSubmit={handlePortfolioSubmit} className="space-y-4 rounded-2xl border border-[#263452] bg-[#11192e]/70 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg font-black text-white">{editingPortfolioId ? 'ویرایش پروژه' : 'پروژه جدید'}</h2>
+                {editingPortfolioId && <button type="button" onClick={() => { setEditingPortfolioId(null); setPortfolioForm(emptyPortfolioProject()); }} className="text-xs text-[#9fb3da]">لغو ویرایش</button>}
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>عنوان فارسی</span>
+                  <input value={portfolioForm.titleFa} onChange={(event) => setPortfolioForm((current) => ({ ...current, titleFa: event.target.value }))} className={fieldClass} required />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>عنوان انگلیسی</span>
+                  <input value={portfolioForm.titleEn} onChange={(event) => setPortfolioForm((current) => ({ ...current, titleEn: event.target.value }))} className={fieldClass} required />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>توضیح فارسی</span>
+                  <textarea rows={3} value={portfolioForm.descriptionFa} onChange={(event) => setPortfolioForm((current) => ({ ...current, descriptionFa: event.target.value }))} className={`${fieldClass} resize-y`} required />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>توضیح انگلیسی</span>
+                  <textarea rows={3} value={portfolioForm.descriptionEn} onChange={(event) => setPortfolioForm((current) => ({ ...current, descriptionEn: event.target.value }))} className={`${fieldClass} resize-y`} required />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>دسته‌بندی فارسی</span>
+                  <input value={portfolioForm.categoryFa} onChange={(event) => setPortfolioForm((current) => ({ ...current, categoryFa: event.target.value }))} className={fieldClass} required />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className={labelClass}>دسته‌بندی انگلیسی</span>
+                  <input value={portfolioForm.categoryEn} onChange={(event) => setPortfolioForm((current) => ({ ...current, categoryEn: event.target.value }))} className={fieldClass} required />
+                </label>
+                <label className="block">
+                  <span className={labelClass}>لینک پروژه (اختیاری)</span>
+                  <input value={portfolioForm.url} onChange={(event) => setPortfolioForm((current) => ({ ...current, url: event.target.value }))} placeholder="https://..." className={fieldClass} />
+                </label>
+                <label className="block flex items-center gap-2">
+                  <input type="checkbox" checked={portfolioForm.featured} onChange={(event) => setPortfolioForm((current) => ({ ...current, featured: event.target.checked }))} className="rounded border-[#263452] bg-[#0b1020] text-[#ffd400] focus:ring-[#ffd400]" />
+                  <span className={labelClass}>پروژه ویژه (نمایش در ابتدا)</span>
+                </label>
+              </div>
+              <label className="block">
+                <span className={labelClass}>آدرس تصویر یا انتخاب فایل تصویر (حداکثر ۵ مگابایت)</span>
+                <input value={portfolioForm.image} onChange={(event) => setPortfolioForm((current) => ({ ...current, image: event.target.value }))} placeholder="https://..." className={fieldClass} />
+                <span className="mt-2 flex items-center gap-2 text-xs text-[#9fb3da]"><ImagePlus className="h-4 w-4" /> یا فایل را انتخاب کنید</span>
+                <input type="file" accept="image/*" onChange={(event) => { const f = event.target.files?.[0]; if (f) { handleImageFile(f); setPortfolioForm((current) => ({ ...current, image: URL.createObjectURL(f) })); } }} className="mt-2 block w-full text-xs text-[#9fb3da] file:ml-3 file:rounded-lg file:border-0 file:bg-[#263452] file:px-3 file:py-2 file:text-[#eaf1ff]" />
+              </label>
+              {portfolioForm.image && <img src={portfolioForm.image} alt="پیش‌نمایش تصویر پروژه" className="max-h-48 w-full rounded-xl object-cover" />}
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-4 py-3 font-black text-[#0b1020] disabled:opacity-60">
+                {editingPortfolioId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                {editingPortfolioId ? 'ذخیره تغییرات' : 'افزودن پروژه'}
+              </button>
+            </form>
+          </section>
+        )}
+        {tab === 'settings' && (
+          <section className="space-y-6">
+            <div>
+              <h2 className="text-xl font-black text-white">تنظیمات سایت</h2>
+              <p className="mt-1 text-sm text-[#9fb3da]">تنظیمات کلی سایت به صورت کلید/مقدار ذخیره می‌شوند.</p>
+            </div>
+            <div className="rounded-2xl border border-[#263452] bg-[#11192e]/70 p-5 space-y-4">
+              {Object.entries(settings).map(([key, value]) => (
+                <div key={key} className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-[#9fb3da] truncate">{key}</span>
+                  <input value={value} onChange={(event) => setSettings((current) => ({ ...current, [key]: event.target.value }))} className="flex-1 rounded-xl border border-[#263452] bg-[#0b1020] px-4 py-2 text-sm text-white" />
+                </div>
+              ))}
+              {Object.keys(settings).length === 0 && <p className="text-sm text-[#9fb3da]">هنوز تنظیمی ثبت نشده است.</p>}
+            </div>
+            <button disabled={busy} onClick={handleSettingsSubmit} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-4 py-3 font-black text-[#0b1020] disabled:opacity-60">
+              <Save className="h-4 w-4" /> ذخیره تنظیمات
+            </button>
+          </section>
+        )}
+        {tab === 'seo' && (
+          <section className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.75fr)]">
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-xl font-black text-white">سئو و متا ({content.seoMetadata.length})</h2>
+                <p className="mt-1 text-sm text-[#9fb3da]">عنوان، توضیح و تصویر شبکه‌های اجتماعی برای هر صفحه سایت.</p>
+              </div>
+              <div className="space-y-3">
+                {content.seoMetadata.map((seo) => (
+                  <article key={seo.id} className="flex items-center gap-4 rounded-2xl border border-[#263452] bg-[#11192e]/70 p-4">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold text-white">{seo.titleFa || seo.titleEn}</h3>
+                      <p className="mt-1 line-clamp-2 text-xs text-[#9fb3da]">{seo.descriptionFa || seo.descriptionEn}</p>
+                      <p className="mt-1 text-xs text-[#9fb3da]">صفحه: {seo.id}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <button onClick={() => editSeoMetadata(seo)} className="rounded-lg border border-[#263452] px-3 py-1.5 text-xs text-[#ffd400]">ویرایش</button>
+                      <button disabled={busy} onClick={() => removeSeoMetadata(seo.id)} className="inline-flex items-center gap-1 rounded-lg border border-red-500/20 px-3 py-1.5 text-xs text-red-300 disabled:opacity-50"><Trash2 className="h-3 w-3" /> حذف</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <form onSubmit={handleSeoSubmit} className="space-y-4 rounded-2xl border border-[#263452] bg-[#11192e]/70 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg font-black text-white">{editingSeoId ? 'ویرایش سئو' : 'سئو جدید'}</h2>
+                {editingSeoId && <button type="button" onClick={() => { setEditingSeoId(null); setSeoForm(emptySeoMetadata()); }} className="text-xs text-[#9fb3da]">لغو ویرایش</button>}
+              </div>
+              <label className="block">
+                <span className={labelClass}>شناسه صفحه (مثل home، about)</span>
+                <input value={seoForm.id} onChange={(event) => setSeoForm((current) => ({ ...current, id: event.target.value }))} placeholder="home" className={fieldClass} required />
+              </label>
+              <label className="block">
+                <span className={labelClass}>عنوان فارسی</span>
+                <input value={seoForm.titleFa} onChange={(event) => setSeoForm((current) => ({ ...current, titleFa: event.target.value }))} className={fieldClass} required />
+              </label>
+              <label className="block">
+                <span className={labelClass}>عنوان انگلیسی</span>
+                <input value={seoForm.titleEn} onChange={(event) => setSeoForm((current) => ({ ...current, titleEn: event.target.value }))} className={fieldClass} required />
+              </label>
+              <label className="block">
+                <span className={labelClass}>توضیح فارسی</span>
+                <textarea rows={3} value={seoForm.descriptionFa} onChange={(event) => setSeoForm((current) => ({ ...current, descriptionFa: event.target.value }))} className={`${fieldClass} resize-y`} required />
+              </label>
+              <label className="block">
+                <span className={labelClass}>توضیح انگلیسی</span>
+                <textarea rows={3} value={seoForm.descriptionEn} onChange={(event) => setSeoForm((current) => ({ ...current, descriptionEn: event.target.value }))} className={`${fieldClass} resize-y`} required />
+              </label>
+              <label className="block">
+                <span className={labelClass}>تصویر شبکه اجتماعی (اختیاری)</span>
+                <input value={seoForm.ogImage} onChange={(event) => setSeoForm((current) => ({ ...current, ogImage: event.target.value }))} placeholder="https://..." className={fieldClass} />
+              </label>
+              <button disabled={busy} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ffd400] px-4 py-3 font-black text-[#0b1020] disabled:opacity-60">
+                {editingSeoId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                {editingSeoId ? 'ذخیره تغییرات' : 'افزودن سئو'}
+              </button>
+            </form>
+          </section>
+        )}
       </div>
     </main>
   );

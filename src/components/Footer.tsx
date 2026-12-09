@@ -82,7 +82,7 @@ export default function Footer({ language, sectionVisibility, setActiveSection, 
       momentum: 'Designed for Business Momentum',
       about: 'About Me',
       experience: 'Professional Path',
-      academy: 'UTBL Academy',
+      academy: 'Academy',
       store: 'Bookstore',
       blog: 'Insights Blog',
       videos: 'Videos & Playlists',
@@ -108,7 +108,7 @@ export default function Footer({ language, sectionVisibility, setActiveSection, 
       momentum: 'طراحی شده برای شتاب و پویایی کسب‌وکار',
       about: 'درباره من',
       experience: 'مسیر حرفه‌ای',
-      academy: 'آکادمی UTBL',
+      academy: 'آکادمی',
       store: 'فروشگاه کتاب',
       blog: 'وبلاگ تخصصی',
       videos: 'ویدیوها و لیست‌های پخش',
@@ -204,7 +204,7 @@ export default function Footer({ language, sectionVisibility, setActiveSection, 
             {/* Highly Polished Social Icons */}
             <div className={`flex flex-wrap gap-3 ${isRtl ? 'justify-start' : 'justify-start'}`}>
               <a 
-                href="https://www.youtube.com/@UniTbl/playlists" 
+                href="https://www.youtube.com//playlists" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-xl bg-[#11192e] border border-[#222a3f] flex items-center justify-center text-slate-400 hover:text-[#ff0000] hover:border-[#ff0000]/40 hover:bg-[#ff0000]/5 hover:shadow-[0_0_15px_rgba(255,0,0,0.1)] transition-all duration-300"
@@ -213,7 +213,7 @@ export default function Footer({ language, sectionVisibility, setActiveSection, 
                 <Youtube className="w-5 h-5" />
               </a>
               <a 
-                href="https://t.me/UniTbl" 
+                href="{{removed}}" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-xl bg-[#11192e] border border-[#222a3f] flex items-center justify-center text-slate-400 hover:text-[#0088cc] hover:border-[#0088cc]/40 hover:bg-[#0088cc]/5 hover:shadow-[0_0_15px_rgba(0,136,204,0.1)] transition-all duration-300"
@@ -222,7 +222,7 @@ export default function Footer({ language, sectionVisibility, setActiveSection, 
                 <Send className="w-4 h-4 translate-x-[-1px] translate-y-[0px] rotate-[-25deg]" />
               </a>
               <a 
-                href="https://instagram.com/UniTbl" 
+                href="{{removed}}" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-xl bg-[#11192e] border border-[#222a3f] flex items-center justify-center text-slate-400 hover:text-[#e1306c] hover:border-[#e1306c]/40 hover:bg-[#e1306c]/5 hover:shadow-[0_0_15px_rgba(225,48,108,0.1)] transition-all duration-300"
